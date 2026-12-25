@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Savlat brand — Premium Erkaklar Kiyim va Oyoq Kiyim Do'koni</title>
+  <link id="savlat-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070709'/%3E%3Cpath d='M23 11H41L53 32L41 53H23L11 32Z' fill='none' stroke='%23FFFFFF' stroke-width='4.5' stroke-linejoin='round'/%3E%3Cpath d='M43 22H26.5C24.5 22 23 23.5 23 25.5C23 27.5 24.5 29 26.5 29H37.5C39.5 29 41 30.5 41 32.5V34.5L21 44' fill='none' stroke='%23FFFFFF' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0C',
+            slateDark: '#121318',
+            slateCard: '#171920',
+            gold: '#D4AF37',
+            goldLight: '#F3D77A',
+            amberAccent: '#EAB308',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: #0A0A0C;
+      color: #F8FAFC;
+      cursor: auto;
+    }
+    a, button, label, select, input[type="range"], input[type="checkbox"], input[type="radio"] {
+      cursor: pointer;
+    }
+
+    /* Gold shimmer text */
+    .shimmer-gold {
+      background: linear-gradient(90deg, #D4AF37 0%, #FFF3B0 45%, #D4AF37 65%, #A67C00 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 4.5s linear infinite;
+    }
+    @keyframes shimmer { to { background-position: 200% center; } }
+
+    /* Glassmorphism */
+    .glass {
+      background: rgba(18, 19, 24, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Subtle floating hero visual */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .float-slow { animation: floatSlow 5.5s ease-in-out infinite; }
+
+    /* Badge pop */
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.38); }
+      100% { transform: scale(1); }
+    }
+    .badge-pop { animation: pop 0.35s ease; }
+
+    /* Custom scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #0A0A0C; }
+    ::-webkit-scrollbar-thumb { background: #2B2F3A; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Preloader */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #070709;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    #preloader.hidden-loader {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .preloader-line {
+      width: 200px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      border-radius: 999px;
+    }
+    .preloader-line-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #9A7B0C, #F3D77A, #D4AF37);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.8);
+      transition: width 0.08s linear;
+    }
+
+    /* Gold dust canvas */
+    #gold-dust-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    /* Kinetic Marquee */
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 30s linear infinite;
+    }
+    .marquee-wrapper:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* 3D Tilt card (desktop only) */
+    @media (hover: hover) and (pointer: fine) {
+      .tilt-card {
+        transform-style: preserve-3d;
+        will-change: transform;
+        transition: transform 0.2s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+      .tilt-glare {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        border-radius: inherit;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: 2;
+        background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(243, 215, 122, 0.18), transparent 55%);
+      }
+      .tilt-card:hover .tilt-glare { opacity: 1; }
+    }
+    @media (hover: none), (pointer: coarse) {
+      .tilt-glare { display: none; }
+    }
+
+    /* Animated hamburger icon */
+    .burger-btn span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: #F3D77A;
+      border-radius: 999px;
+      transition: transform 0.3s ease, opacity 0.25s ease;
+    }
+    .burger-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger-btn.open span:nth-child(2) { opacity: 0; }
+    .burger-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Fly-to-cart orb */
+    .fly-orb {
+      position: fixed;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #FFF3B0 0%, #D4AF37 70%, #9A7B0C 100%);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.9);
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold/30 selection:text-goldLight relative">
+
+  <!-- PRELOADER -->
+  <div id="preloader" aria-hidden="true">
+    <div class="flex flex-col items-center gap-4">
+      <div class="w-28 h-24 rounded-2xl border border-gold/50 flex items-center justify-center bg-[#070709] shadow-2xl shadow-gold/20 p-2">
+        <svg viewBox="0 0 180 120" class="w-full h-full" role="img" aria-label="SAVLAT Men's Wear logo">
+          <polygon points="90,8 122,26 122,56 90,74 58,56 58,26" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linejoin="round" />
+          <path d="M108 26H78.5C75.5 26 73 28.5 73 31.5C73 34.5 75.5 37 78.5 37H100.5C103.5 37 106 39.5 106 42.5V45.5L70 61" fill="none" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="90" y="96" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="22" letter-spacing="4">SAVLAT</text>
+          <line x1="58" y1="104" x2="122" y2="104" stroke="#D4AF37" stroke-width="1.5" opacity="0.75" />
+          <rect x="64" y="100" width="52" height="14" rx="2" fill="#070709" />
+          <text x="90" y="111" text-anchor="middle" fill="#EAB308" font-family="Inter, sans-serif" font-weight="800" font-size="9.5" letter-spacing="1.2">Men's Wear</text>
+        </svg>
+      </div>
+      <div class="preloader-line">
+        <div id="preloader-fill" class="preloader-line-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AMBIENT GOLD PARTICLES -->
+  <canvas id="gold-dust-canvas"></canvas>
+
+  <!-- KINETIC TOP PROMO BANNER -->
+  <div class="marquee-wrapper relative z-20 overflow-hidden bg-gradient-to-r from-[#171308] via-[#261E0B] to-[#171308] border-b border-gold/25 py-2 select-none">
+    <div class="marquee-track items-center gap-8 text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-goldLight">
+      <span>🎁 400 000 SO'MDAN YUQORI XARIDLARGA YETKAZIB BERISH BEPUL</span><span class="text-gold">•</span>
+      <span>HAR BIR XARIDDAN 5% KESHBEK</span><span class="text-gold">•</span>
+      <span>SAVLAT BRAND</span><span class="text-gold">•</span>
+      <span>🎁 400 000 SO'MDAN YUQORI XARIDLARGA YETKAZIB BERISH BEPUL</span><span class="text-gold">•</span>
+      <span>HAR BIR XARIDDAN 5% KESHBEK</span><span class="text-gold">•</span>
+      <span>SAVLAT BRAND</span><span class="text-gold">•</span>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 glass border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Brand Logo -->
+      <a href="#hero" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-12 h-11 sm:w-14 sm:h-12 rounded-xl bg-[#070709] border border-gold/35 flex items-center justify-center shadow-lg shadow-gold/15 overflow-hidden px-1">
+          <svg viewBox="0 0 180 120" class="w-full h-full" role="img" aria-label="SAVLAT Men's Wear">
+            <polygon points="90,8 122,26 122,56 90,74 58,56 58,26" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" />
+            <path d="M108 26H78.5C75.5 26 73 28.5 73 31.5C73 34.5 75.5 37 78.5 37H100.5C103.5 37 106 39.5 106 42.5V45.5L70 61" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="90" y="96" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="22" letter-spacing="4">SAVLAT</text>
+            <rect x="62" y="100" width="56" height="15" rx="2" fill="#070709" />
+            <text x="90" y="111" text-anchor="middle" fill="#EAB308" font-family="Inter, sans-serif" font-weight="800" font-size="9.5" letter-spacing="1.2">Men's Wear</text>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-serif font-bold tracking-wider text-sm sm:text-lg shimmer-gold whitespace-nowrap">SAVLAT BRAND</div>
+          <div class="text-[9px] sm:text-[10px] tracking-[0.2em] text-slate-400 uppercase">Men's Wear</div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#katalog" class="hover:text-gold transition">Katalog</a>
+        <a href="#aksiyalar" class="hover:text-gold transition">Aksiyalar</a>
+        <a href="#razmer" class="hover:text-gold transition">Razmer kalkulyator</a>
+        <button type="button" onclick="openWishlist()" class="hover:text-gold transition">Sevimlilar</button>
+        <a href="#boglanish" class="hover:text-gold transition">Bog'lanish</a>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <!-- Wishlist -->
+        <button type="button" onclick="openWishlist()" aria-label="Sevimlilar" class="relative p-2 sm:p-2.5 rounded-xl bg-slateCard border border-white/10 hover:border-gold/50 transition active:scale-95">
+          <svg class="w-5 h-5 text-slate-200" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+          </svg>
+          <span id="wishlist-badge" class="absolute -top-1.5 -right-1.5 min-w-[19px] h-[19px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow">0</span>
+        </button>
+
+        <!-- Cart -->
+        <button id="header-cart-btn" type="button" onclick="openCart()" aria-label="Savatcha" class="relative flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-gold to-amberAccent text-obsidian font-bold text-xs sm:text-sm shadow-lg shadow-gold/20 hover:brightness-110 transition active:scale-95">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span class="hidden sm:inline">Savatcha</span>
+          <span id="cart-badge" class="min-w-[19px] h-[19px] px-1 rounded-full bg-obsidian text-goldLight text-[10px] font-bold flex items-center justify-center">0</span>
+        </button>
+
+        <!-- Animated Hamburger Button -->
+        <button id="burger-btn" type="button" onclick="toggleMobileMenu()" aria-label="Menyuni ochish" class="burger-btn lg:hidden w-10 h-10 rounded-xl bg-slateCard border border-gold/25 flex flex-col items-center justify-center gap-[5px] hover:border-gold/60 transition active:scale-95">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LUXURY SLIDE-IN MOBILE NAVIGATION DRAWER -->
+  <div id="mobile-overlay" onclick="closeMobileMenu()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300 lg:hidden"></div>
+  <aside id="mobile-drawer" class="fixed top-0 right-0 z-[55] h-full w-[86%] max-w-sm bg-slateDark border-l border-gold/25 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col lg:hidden">
+    <div class="p-5 border-b border-white/10 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-12 h-11 rounded-xl bg-[#070709] border border-gold/30 flex items-center justify-center shrink-0 px-1">
+          <svg viewBox="0 0 180 120" class="w-full h-full" role="img" aria-label="SAVLAT Men's Wear">
+            <polygon points="90,8 122,26 122,56 90,74 58,56 58,26" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" />
+            <path d="M108 26H78.5C75.5 26 73 28.5 73 31.5C73 34.5 75.5 37 78.5 37H100.5C103.5 37 106 39.5 106 42.5V45.5L70 61" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="90" y="96" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="22" letter-spacing="4">SAVLAT</text>
+            <rect x="62" y="100" width="56" height="15" rx="2" fill="#070709" />
+            <text x="90" y="111" text-anchor="middle" fill="#EAB308" font-family="Inter, sans-serif" font-weight="800" font-size="9.5" letter-spacing="1.2">Men's Wear</text>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="font-serif font-bold text-base shimmer-gold truncate">SAVLAT BRAND</div>
+          <div class="text-[11px] text-slate-400 truncate">Bonus: <span id="mobile-bonus-balance" class="text-goldLight font-semibold">25 000 so'm</span></div>
+        </div>
+      </div>
+      <button type="button" onclick="closeMobileMenu()" class="w-9 h-9 rounded-xl bg-slateCard border border-white/10 text-slate-300 hover:text-white flex items-center justify-center shrink-0" aria-label="Yopish">✕</button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto p-4 space-y-2">
+      <a href="#katalog" onclick="closeMobileMenu()" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-slateCard/70 border border-white/5 hover:border-gold/40 text-white font-medium transition">
+        <span class="text-lg">🛍</span><span>Katalog</span>
+      </a>
+      <a href="#aksiyalar" onclick="closeMobileMenu()" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-slateCard/70 border border-white/5 hover:border-gold/40 text-white font-medium transition">
+        <span class="text-lg">🔥</span><span>Aksiyalar & Afzalliklar</span>
+      </a>
+      <a href="#razmer" onclick="closeMobileMenu()" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-slateCard/70 border border-white/5 hover:border-gold/40 text-white font-medium transition">
+        <span class="text-lg">📏</span><span>Razmer kalkulyator</span>
+      </a>
+      <button type="button" onclick="closeMobileMenu(); openWishlist();" class="w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-slateCard/70 border border-white/5 hover:border-gold/40 text-white font-medium transition">
+        <span class="flex items-center gap-3"><span class="text-lg">❤️</span><span>Sevimlilar</span></span>
+        <span id="mobile-wishlist-count" class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold">0</span>
+      </button>
+      <button type="button" onclick="closeMobileMenu(); openCart();" class="w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-slateCard/70 border border-white/5 hover:border-gold/40 text-white font-medium transition">
+        <span class="flex items-center gap-3"><span class="text-lg">🛒</span><span>Savatcha</span></span>
+        <span id="mobile-cart-count" class="px-2 py-0.5 rounded-full bg-gold/20 text-goldLight text-xs font-bold">0</span>
+      </button>
+      <a href="#boglanish" onclick="closeMobileMenu()" class="flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-slateCard/70 border border-white/5 hover:border-gold/40 text-white font-medium transition">
+        <span class="text-lg">📞</span><span>Bog'lanish & Manzil</span>
+      </a>
+    </nav>
+
+    <div class="p-5 border-t border-white/10 bg-obsidian/80 space-y-3">
+      <div class="text-xs text-slate-400">
+        <div>⏰ Ish vaqti: <span class="text-white font-medium">09:00 - 22:00</span></div>
+        <div class="mt-1">📞 Telefon: <a href="tel:+998912420747" class="text-goldLight font-semibold">+998 91 242 07 47</a></div>
+      </div>
+      <a href="https://t.me/savlat_brand" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-bold text-sm text-center hover:brightness-110 transition">
+        ✈️ Telegram: @savlat_brand
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="relative z-10">
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative overflow-hidden py-10 sm:py-16 lg:py-24">
+      <div class="pointer-events-none absolute -top-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 bg-gold/15 rounded-full blur-3xl"></div>
+      <div class="pointer-events-none absolute bottom-0 right-0 w-72 sm:w-[28rem] h-72 sm:h-[28rem] bg-amberAccent/10 rounded-full blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-5 sm:space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-goldLight text-xs sm:text-sm font-medium">
+            <span>✨</span> Yangi 2026 Premium Kolleksiya
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white">
+            Haqiqiy erkaklar uslubi — <span class="shimmer-gold">Savlat brand</span>
+          </h1>
+
+          <p class="text-slate-300 text-sm sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Premium erkaklar kiyim va oyoq kiyim do'koni. Klassik kostyumlardan zamonaviy krossovkalargacha — yuqori sifat, mukammal bichim va tez yetkazib berish.
+          </p>
+
+          <div class="glass rounded-2xl p-4 border border-gold/30 flex flex-col sm:flex-row items-center gap-3.5 text-center sm:text-left max-w-2xl mx-auto lg:mx-0">
+            <div class="w-11 h-11 shrink-0 rounded-xl bg-gold/20 flex items-center justify-center text-2xl">🎁</div>
+            <div>
+              <div class="font-semibold text-goldLight text-sm">Maxsus taklif siz uchun!</div>
+              <div class="text-slate-300 text-xs sm:text-sm">400 000 so'mdan yuqori xaridlarga yetkazib berish <b class="text-white">BEPUL</b> + har bir xariddan <b class="text-white">5% keshbek</b> bonusi!</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-1">
+            <a href="#katalog" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-gold to-amberAccent text-obsidian font-bold text-sm sm:text-base shadow-xl shadow-gold/25 hover:brightness-110 transition active:scale-95 text-center">
+              🛍 Katalogga o'tish
+            </a>
+            <a href="#razmer" class="px-7 py-3.5 rounded-2xl bg-slateCard border border-gold/35 text-goldLight font-semibold text-sm sm:text-base hover:bg-gold/10 transition active:scale-95 text-center">
+              📏 Razmerni aniqlash
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 pt-5 border-t border-white/10 max-w-md mx-auto lg:mx-0">
+            <div>
+              <div class="text-lg sm:text-2xl font-bold text-white">5 000+</div>
+              <div class="text-[11px] text-slate-400">Mamnun mijozlar</div>
+            </div>
+            <div>
+              <div class="text-lg sm:text-2xl font-bold text-goldLight">5%</div>
+              <div class="text-[11px] text-slate-400">Keshbek bonus</div>
+            </div>
+            <div>
+              <div class="text-lg sm:text-2xl font-bold text-white">09–22</div>
+              <div class="text-[11px] text-slate-400">Har kuni ochiq</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 relative max-w-md mx-auto lg:max-w-none w-full">
+          <div class="relative rounded-3xl overflow-hidden border border-gold/25 shadow-2xl shadow-black/60 float-slow">
+            <img
+              src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80"
+              onerror="this.src='https://placehold.co/600x760/12151A/D4AF37?text=Savlat+brand'"
+              alt="Savlat brand klassik kostyum"
+              class="w-full h-[340px] sm:h-[460px] object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 glass rounded-2xl p-3.5 sm:p-4 flex items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] text-goldLight font-medium">Bestseller • 2026</div>
+                <div class="font-semibold text-white text-sm sm:text-base">Savlat Royal Kostyum</div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-[11px] text-slate-400 line-through">1 150 000</div>
+                <div class="font-bold text-goldLight text-sm sm:text-base">950 000 so'm</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERKS / AKSIYALAR -->
+    <section id="aksiyalar" class="py-10 sm:py-14 border-y border-white/5 bg-slateDark/55">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div class="reveal glass rounded-2xl p-5 flex items-start gap-4 hover:border-gold/40 transition">
+          <div class="w-11 h-11 rounded-xl bg-gold/15 flex items-center justify-center text-xl shrink-0">🚚</div>
+          <div>
+            <h3 class="font-semibold text-white text-sm">Bepul yetkazib berish</h3>
+            <p class="text-xs text-slate-400 mt-1">400 000 so'mdan yuqori barcha buyurtmalarga yetkazib berish bepul.</p>
+          </div>
+        </div>
+        <div class="reveal glass rounded-2xl p-5 flex items-start gap-4 hover:border-gold/40 transition">
+          <div class="w-11 h-11 rounded-xl bg-gold/15 flex items-center justify-center text-xl shrink-0">💎</div>
+          <div>
+            <h3 class="font-semibold text-white text-sm">5% Keshbek bonusi</h3>
+            <p class="text-xs text-slate-400 mt-1">Har bir xarid summasining 5% qismi bonus sifatida hisobingizga qaytadi.</p>
+          </div>
+        </div>
+        <div class="reveal glass rounded-2xl p-5 flex items-start gap-4 hover:border-gold/40 transition">
+          <div class="w-11 h-11 rounded-xl bg-gold/15 flex items-center justify-center text-xl shrink-0">📏</div>
+          <div>
+            <h3 class="font-semibold text-white text-sm">Aniq razmer tanlash</h3>
+            <p class="text-xs text-slate-400 mt-1">Aqlli kalkulyatorimiz orqali o'zingizga mos razmerni soniyalar ichida toping.</p>
+          </div>
+        </div>
+        <div class="reveal glass rounded-2xl p-5 flex items-start gap-4 hover:border-gold/40 transition">
+          <div class="w-11 h-11 rounded-xl bg-gold/15 flex items-center justify-center text-xl shrink-0">🔄</div>
+          <div>
+            <h3 class="font-semibold text-white text-sm">Almashtirish kafolati</h3>
+            <p class="text-xs text-slate-400 mt-1">Razmer to'g'ri kelmasa, 7 kun ichida bepul almashtirib beramiz.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT CATALOG -->
+    <section id="katalog" class="py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 reveal">
+          <div>
+            <span class="text-goldLight text-xs font-semibold uppercase tracking-widest">Savlat brand kolleksiyasi</span>
+            <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white mt-1">🛍 Katalog</h2>
+          </div>
+          <div class="relative w-full md:w-72">
+            <input
+              id="search-input"
+              type="text"
+              oninput="renderProducts()"
+              placeholder="Mahsulot qidirish..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slateCard border border-white/10 focus:border-gold outline-none text-sm text-white placeholder-slate-500 transition"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div id="category-tabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-4 mb-4"></div>
+
+        <!-- Responsive Products Grid (2-col on mobile/sm, 3-col on lg, 4-col on xl) -->
+        <div id="products-grid" class="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-6"></div>
+      </div>
+    </section>
+
+    <!-- SMART SIZE CALCULATOR -->
+    <section id="razmer" class="py-14 sm:py-20 bg-slateDark/60 border-y border-white/5">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-8 sm:mb-10 reveal">
+          <span class="text-goldLight text-xs font-semibold uppercase tracking-widest">Aqlli yordamchi</span>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white mt-1">📏 Razmerni aniqlash</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2 max-w-xl mx-auto">
+            Bo'y, vazn yoki oyoq uzunligingizni kiriting — biz sizga eng qulay va aniq razmerni tavsiya qilamiz.
+          </p>
+        </div>
+
+        <div class="reveal glass rounded-3xl p-5 sm:p-8 border border-gold/25 shadow-2xl">
+          <div class="grid grid-cols-2 gap-2.5 p-1.5 rounded-2xl bg-obsidian border border-white/10 mb-6 sm:mb-8">
+            <button id="tab-clothes" type="button" onclick="switchSizeTab('clothes')" class="py-2.5 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm transition bg-gradient-to-r from-gold to-amberAccent text-obsidian shadow">
+              👔 Kiyim uchun
+            </button>
+            <button id="tab-shoes" type="button" onclick="switchSizeTab('shoes')" class="py-2.5 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm transition text-slate-300 hover:text-white">
+              👞 Oyoq kiyim
+            </button>
+          </div>
+
+          <div id="calc-clothes" class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-4 sm:gap-6">
+              <div class="bg-obsidian/60 p-4 sm:p-5 rounded-2xl border border-white/5">
+                <div class="flex justify-between items-center mb-3">
+                  <label class="text-sm font-medium text-slate-300">Bo'yingiz</label>
+                  <span id="height-val" class="text-base sm:text-lg font-bold text-goldLight">178 sm</span>
+                </div>
+                <input id="height-input" type="range" min="155" max="205" value="178" oninput="calculateClothesSize()" class="w-full accent-gold" />
+                <div class="flex justify-between text-[11px] text-slate-500 mt-1"><span>155 sm</span><span>205 sm</span></div>
+              </div>
+              <div class="bg-obsidian/60 p-4 sm:p-5 rounded-2xl border border-white/5">
+                <div class="flex justify-between items-center mb-3">
+                  <label class="text-sm font-medium text-slate-300">Vazningiz</label>
+                  <span id="weight-val" class="text-base sm:text-lg font-bold text-goldLight">75 kg</span>
+                </div>
+                <input id="weight-input" type="range" min="50" max="125" value="75" oninput="calculateClothesSize()" class="w-full accent-gold" />
+                <div class="flex justify-between text-[11px] text-slate-500 mt-1"><span>50 kg</span><span>125 kg</span></div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-gradient-to-r from-gold/15 via-obsidian to-amberAccent/15 border border-gold/30 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="text-center sm:text-left">
+                <div class="text-[11px] uppercase tracking-wider text-goldLight">Tavsiya etiladigan razmer</div>
+                <div class="flex items-baseline justify-center sm:justify-start gap-3 mt-1">
+                  <span id="clothes-result" class="text-4xl font-serif font-bold text-white">L</span>
+                  <span id="clothes-note" class="text-xs sm:text-sm text-slate-300">Ideal qulay bichim</span>
+                </div>
+              </div>
+              <button type="button" onclick="jumpToCategory('suits')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-gold to-amberAccent text-obsidian font-bold text-sm hover:brightness-110 transition active:scale-95">
+                🛍 Kiyimlarni ko'rish
+              </button>
+            </div>
+          </div>
+
+          <div id="calc-shoes" class="hidden space-y-5">
+            <div class="bg-obsidian/60 p-4 sm:p-5 rounded-2xl border border-white/5 max-w-xl mx-auto">
+              <div class="flex justify-between items-center mb-3">
+                <label class="text-sm font-medium text-slate-300">Oyoq uzunligi</label>
+                <span id="foot-val" class="text-base sm:text-lg font-bold text-goldLight">26.5 sm</span>
+              </div>
+              <input id="foot-input" type="range" min="24.5" max="29.5" step="0.5" value="26.5" oninput="calculateShoeSize()" class="w-full accent-gold" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1"><span>24.5 sm</span><span>29.5 sm</span></div>
+            </div>
+
+            <div class="rounded-2xl bg-gradient-to-r from-gold/15 via-obsidian to-amberAccent/15 border border-gold/30 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="text-center sm:text-left">
+                <div class="text-[11px] uppercase tracking-wider text-goldLight">Oyoq kiyim razmeri</div>
+                <div class="flex items-baseline justify-center sm:justify-start gap-3 mt-1">
+                  <span id="shoe-result" class="text-4xl font-serif font-bold text-white">42</span>
+                  <span class="text-xs sm:text-sm text-slate-300">Standart Yevropa (EU) o'lchami</span>
+                </div>
+              </div>
+              <button type="button" onclick="jumpToCategory('shoes')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-gold to-amberAccent text-obsidian font-bold text-sm hover:brightness-110 transition active:scale-95">
+                👞 Oyoq kiyimlarni ko'rish
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="boglanish" class="py-14 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10 reveal">
+          <span class="text-goldLight text-xs font-semibold uppercase tracking-widest">Aloqa & Manzil</span>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white mt-1">📞 Bog'lanish</h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-2">Savollaringiz bormi? Biz har kuni siz uchun xizmatdamiz!</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div class="reveal glass rounded-2xl p-6 hover:border-gold/40 transition">
+            <div class="w-12 h-12 rounded-xl bg-gold/15 flex items-center justify-center text-2xl mb-4">📍</div>
+            <h3 class="font-semibold text-white mb-1">Manzilimiz</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">Buxoro viloyati, G'ijduvon tumani, Xebeka yangi uylari, 1-qavat, Kapital bank yonida.</p>
+          </div>
+          <div class="reveal glass rounded-2xl p-6 hover:border-gold/40 transition">
+            <div class="w-12 h-12 rounded-xl bg-gold/15 flex items-center justify-center text-2xl mb-4">📞</div>
+            <h3 class="font-semibold text-white mb-1">Telefon raqam</h3>
+            <a href="tel:+998912420747" class="text-lg font-bold text-goldLight hover:underline block mt-1">+998 91 242 07 47</a>
+            <p class="text-xs text-slate-400 mt-1">Qo'ng'iroqlar va buyurtmalar uchun</p>
+          </div>
+          <div class="reveal glass rounded-2xl p-6 hover:border-gold/40 transition">
+            <div class="w-12 h-12 rounded-xl bg-gold/15 flex items-center justify-center text-2xl mb-4">⏰</div>
+            <h3 class="font-semibold text-white mb-1">Ish vaqti</h3>
+            <div class="text-lg font-bold text-white mt-1">09:00 - 22:00</div>
+            <p class="text-xs text-slate-400 mt-1">Dam olish kunlarisiz, har kuni</p>
+          </div>
+          <div class="reveal glass rounded-2xl p-6 hover:border-gold/40 transition flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-gold/15 flex items-center justify-center text-2xl mb-4">🌐</div>
+              <h3 class="font-semibold text-white mb-1">Rasmiy Telegram</h3>
+              <p class="text-sm text-slate-300 mb-4">Yangi kelgan kiyimlar va aksiyalar shu yerda.</p>
+            </div>
+            <a href="https://t.me/savlat_brand" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 text-white font-semibold text-sm text-center hover:brightness-110 transition">
+              ✈️ @savlat_brand
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-white/10 bg-slateDark py-9 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex flex-col sm:flex-row items-center gap-3.5">
+        <div class="w-16 h-14 rounded-xl bg-[#070709] border border-gold/30 flex items-center justify-center px-1.5 shrink-0">
+          <svg viewBox="0 0 180 120" class="w-full h-full" role="img" aria-label="SAVLAT Men's Wear">
+            <polygon points="90,8 122,26 122,56 90,74 58,56 58,26" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round" />
+            <path d="M108 26H78.5C75.5 26 73 28.5 73 31.5C73 34.5 75.5 37 78.5 37H100.5C103.5 37 106 39.5 106 42.5V45.5L70 61" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="90" y="96" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="22" letter-spacing="4">SAVLAT</text>
+            <rect x="62" y="100" width="56" height="15" rx="2" fill="#070709" />
+            <text x="90" y="111" text-anchor="middle" fill="#EAB308" font-family="Inter, sans-serif" font-weight="800" font-size="9.5" letter-spacing="1.2">Men's Wear</text>
+          </svg>
+        </div>
+        <div>
+          <div class="font-serif font-bold text-xl shimmer-gold">SAVLAT BRAND</div>
+          <div class="text-xs text-slate-400 mt-0.5">Premium erkaklar kiyim va oyoq kiyim do'koni • © 2026</div>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-5 text-xs text-slate-400">
+        <a href="#katalog" class="hover:text-gold transition">Katalog</a>
+        <a href="#razmer" class="hover:text-gold transition">Razmer kalkulyatori</a>
+        <a href="#boglanish" class="hover:text-gold transition">Bog'lanish</a>
+        <a href="https://t.me/savlat_brand" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition">Telegram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PRODUCT DETAIL MODAL (Alohida kirib ko'rish) -->
+  <div id="product-modal" onclick="if(event.target === this) closeProductModal()" class="fixed inset-0 z-[65] hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md">
+    <div class="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-slateDark border border-gold/30 shadow-2xl grid md:grid-cols-2 relative">
+      <button type="button" onclick="closeProductModal()" aria-label="Yopish" class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-obsidian/85 border border-white/15 text-slate-200 hover:text-gold flex items-center justify-center transition">✕</button>
+
+      <!-- Large Photo -->
+      <div class="relative bg-obsidian min-h-[260px] sm:min-h-[360px] md:min-h-[480px]">
+        <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
+        <span id="modal-badge" class="hidden absolute top-4 left-4 px-3 py-1 rounded-lg bg-gradient-to-r from-gold to-amberAccent text-obsidian text-xs font-extrabold tracking-wider"></span>
+      </div>
+
+      <!-- Details -->
+      <div class="p-5 sm:p-7 flex flex-col justify-between gap-5">
+        <div class="space-y-4">
+          <div>
+            <div id="modal-category" class="text-[11px] uppercase tracking-widest text-goldLight font-semibold"></div>
+            <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-white mt-1 leading-snug"></h3>
+          </div>
+
+          <div class="flex items-baseline gap-3">
+            <span id="modal-price" class="text-2xl font-bold text-goldLight"></span>
+            <span id="modal-old-price" class="text-sm text-slate-500 line-through hidden"></span>
+          </div>
+
+          <p id="modal-desc" class="text-sm text-slate-300 leading-relaxed"></p>
+
+          <!-- Size Selector -->
+          <div>
+            <div class="text-xs font-medium text-slate-400 mb-2">Razmerni tanlang:</div>
+            <div id="modal-sizes" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <!-- Quantity Picker -->
+          <div>
+            <div class="text-xs font-medium text-slate-400 mb-2">Miqdor:</div>
+            <div class="inline-flex items-center gap-3 bg-obsidian border border-white/10 rounded-xl p-1">
+              <button type="button" onclick="changeModalQty(-1)" class="w-9 h-9 rounded-lg hover:bg-white/10 text-white font-bold text-lg transition">−</button>
+              <span id="modal-qty" class="w-8 text-center font-bold text-white">1</span>
+              <button type="button" onclick="changeModalQty(1)" class="w-9 h-9 rounded-lg hover:bg-white/10 text-white font-bold text-lg transition">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-2 border-t border-white/10">
+          <button type="button" onclick="addModalProductToCart(event)" class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-gold to-amberAccent text-obsidian font-bold text-sm hover:brightness-110 transition active:scale-95">
+            🛒 Savatchaga qo'shish
+          </button>
+          <button id="modal-wishlist-btn" type="button" onclick="toggleModalWishlist()" class="px-5 py-3.5 rounded-xl bg-slateCard border border-white/15 hover:border-rose-400/60 text-white font-semibold text-sm transition flex items-center justify-center gap-2 active:scale-95">
+            <span id="modal-wishlist-icon">🤍</span>
+            <span id="modal-wishlist-text">Sevimli</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER CART DRAWER -->
+  <div id="cart-overlay" onclick="closeCart()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 z-[60] h-full w-full max-w-md bg-slateDark border-l border-gold/25 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between">
+      <h3 class="font-serif text-xl font-bold text-white">🛒 Savatcha</h3>
+      <button type="button" onclick="closeCart()" class="w-9 h-9 rounded-xl hover:bg-white/10 text-slate-300 flex items-center justify-center" aria-label="Yopish">✕</button>
+    </div>
+
+    <div class="px-4 sm:px-5 pt-3.5 pb-3 bg-obsidian/70 border-b border-white/5">
+      <div id="delivery-text" class="text-xs sm:text-sm font-medium text-goldLight mb-2">
+        🚚 Bepul yetkazib berishgacha yana 400 000 so'm qoldi!
+      </div>
+      <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+        <div id="delivery-bar" class="h-full bg-gradient-to-r from-gold to-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div id="cart-items" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5"></div>
+
+    <div class="p-4 sm:p-5 border-t border-white/10 bg-obsidian/85 space-y-3">
+      <label class="flex items-center justify-between p-3 rounded-xl bg-slateCard border border-gold/25 hover:border-gold/50 transition">
+        <div class="flex items-center gap-2.5">
+          <input id="use-bonus-checkbox" type="checkbox" onchange="renderCart()" class="w-4 h-4 accent-gold rounded" />
+          <div class="text-xs sm:text-sm">
+            <div class="font-semibold text-white">Keshbek bonusini ishlatish</div>
+            <div id="bonus-available-label" class="text-[11px] text-goldLight">Mavjud: 25 000 so'm</div>
+          </div>
+        </div>
+        <span id="bonus-discount-badge" class="text-xs font-bold text-emerald-400">-25 000 so'm</span>
+      </label>
+
+      <div class="space-y-1 text-sm">
+        <div class="flex justify-between text-slate-400">
+          <span>Mahsulotlar summasi:</span><span id="cart-subtotal">0 so'm</span>
+        </div>
+        <div class="flex justify-between text-slate-400">
+          <span>Yetkazib berish:</span><span id="cart-delivery">30 000 so'm</span>
+        </div>
+        <div id="cart-bonus-row" class="hidden justify-between text-emerald-400">
+          <span>Bonus chegirmasi:</span><span id="cart-bonus-value">-0 so'm</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-white pt-2 border-t border-white/10">
+          <span>Jami to'lov:</span><span id="cart-total" class="text-goldLight">0 so'm</span>
+        </div>
+        <div class="text-[11px] text-emerald-400 text-right">
+          🎁 Ushbu xariddan <b id="cart-cashback-preview">0 so'm</b> keshbek olasiz!
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 pt-1">
+        <button type="button" onclick="clearCart()" class="py-3 rounded-xl bg-slateCard border border-white/10 text-slate-300 text-xs font-semibold hover:bg-rose-500/20 hover:text-rose-300 transition">
+          🗑 Tozalash
+        </button>
+        <button type="button" onclick="openCheckout()" class="col-span-2 py-3 rounded-xl bg-gradient-to-r from-gold to-amberAccent text-obsidian font-bold text-sm hover:brightness-110 transition active:scale-95">
+          ✅ Buyurtma berish
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- SLIDE-OVER WISHLIST DRAWER -->
+  <div id="wishlist-overlay" onclick="closeWishlist()" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="wishlist-drawer" class="fixed top-0 right-0 z-[60] h-full w-full max-w-md bg-slateDark border-l border-gold/25 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between">
+      <h3 class="font-serif text-xl font-bold text-white">❤️ Sevimlilar</h3>
+      <button type="button" onclick="closeWishlist()" class="w-9 h-9 rounded-xl hover:bg-white/10 text-slate-300 flex items-center justify-center" aria-label="Yopish">✕</button>
+    </div>
+    <div id="wishlist-items" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5"></div>
+  </aside>
+
+  <!-- CHECKOUT MODAL -->
+  <div id="checkout-modal" onclick="if(event.target === this) closeCheckout()" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-3xl bg-slateDark border border-gold/30 shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto">
+      <div class="p-5 border-b border-white/10 flex items-center justify-between sticky top-0 bg-slateDark z-10">
+        <h3 class="font-serif text-xl font-bold text-white">✅ Buyurtmani rasmiylashtirish</h3>
+        <button type="button" onclick="closeCheckout()" class="p-2 rounded-xl hover:bg-white/10 text-slate-300">✕</button>
+      </div>
+
+      <form id="checkout-form" onsubmit="submitOrder(event)" class="p-5 sm:p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Ism-familiya</label>
+          <input required id="order-name" type="text" placeholder="Masalan: Jasur Karimov" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 focus:border-gold outline-none text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Telefon raqami</label>
+          <input required id="order-phone" type="tel" value="+998 " placeholder="+998 90 123 45 67" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 focus:border-gold outline-none text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Yetkazib berish manzili</label>
+          <textarea required id="order-address" rows="2" placeholder="Shahar/tuman, ko'cha va uy raqami..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 focus:border-gold outline-none text-sm text-white resize-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-2">To'lov usuli</label>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-obsidian border border-white/10 has-[:checked]:border-gold">
+              <input type="radio" name="payment" value="cash" checked onchange="toggleCardInfo()" class="accent-gold" />
+              <span class="text-sm text-white font-medium">💵 Naqd pul</span>
+            </label>
+            <label class="flex items-center gap-3 p-3.5 rounded-xl bg-obsidian border border-white/10 has-[:checked]:border-gold">
+              <input type="radio" name="payment" value="card" onchange="toggleCardInfo()" class="accent-gold" />
+              <span class="text-sm text-white font-medium">💳 Karta orqali</span>
+            </label>
+          </div>
+        </div>
+        <div id="card-info-box" class="hidden rounded-2xl bg-gold/10 border border-gold/30 p-4 space-y-2">
+          <div class="text-xs text-goldLight font-medium">To'lov uchun karta raqami (Uzcard/Humo):</div>
+          <div class="flex items-center justify-between gap-2 bg-obsidian/80 px-3.5 py-2.5 rounded-xl border border-white/10">
+            <code id="store-card-number" class="font-mono text-sm sm:text-base font-bold text-white tracking-wider">8600 4921 1029 8841</code>
+            <button type="button" onclick="copyCardNumber()" class="px-3 py-1.5 rounded-lg bg-gold text-obsidian text-xs font-bold hover:brightness-110 transition">Nusxa</button>
+          </div>
+          <div class="text-[11px] text-slate-300">Karta egasi: <b>SAVLAT BRAND</b>. Chek skrinshotini Telegram: @savlat_brand ga yuboring.</div>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold to-amberAccent text-obsidian font-bold text-sm sm:text-base shadow-lg shadow-gold/25 hover:brightness-110 transition active:scale-95">
+          🎉 Buyurtmani tasdiqlash
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SUCCESS RECEIPT MODAL -->
+  <div id="success-modal" class="fixed inset-0 z-[75] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl bg-slateDark border border-emerald-500/40 p-6 sm:p-8 text-center shadow-2xl space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl">🎉</div>
+      <h3 class="font-serif text-2xl font-bold text-white">Buyurtmangiz qabul qilindi!</h3>
+      <p class="text-sm text-slate-300">Xaridingiz uchun rahmat! Tez orada operatorimiz siz bilan bog'lanadi.</p>
+      <div class="rounded-2xl bg-obsidian p-4 text-sm space-y-2 border border-white/10 text-left">
+        <div class="flex justify-between"><span class="text-slate-400">Buyurtma raqami:</span><b id="receipt-id" class="text-white">#SB-1042</b></div>
+        <div class="flex justify-between"><span class="text-slate-400">Jami summa:</span><b id="receipt-total" class="text-goldLight">0 so'm</b></div>
+        <div class="flex justify-between"><span class="text-slate-400">Yozilgan 5% keshbek:</span><b id="receipt-cashback" class="text-emerald-400">+0 so'm</b></div>
+      </div>
+      <button type="button" onclick="closeSuccessModal()" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold to-amberAccent text-obsidian font-bold text-sm hover:brightness-110 transition">
+        Yaxshi, rahmat!
+      </button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] w-[92%] max-w-sm px-4 py-3 rounded-2xl bg-slateCard border border-gold/45 text-white text-sm font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 flex items-center justify-center gap-2 text-center">
+    <span id="toast-icon">✅</span>
+    <span id="toast-text">Savatchaga qo'shildi!</span>
+  </div>
+
+  <script>
+    const FREE_DELIVERY_THRESHOLD = 400000;
+    const DELIVERY_FEE = 30000;
+
+    const categories = [
+      { id: 'all', name: 'Barchasi', icon: '✨' },
+      { id: 'suits', name: 'Kostyum & Klassik', icon: '👔' },
+      { id: 'pants', name: 'Shim & Jinsilar', icon: '👖' },
+      { id: 'tops', name: 'Futbolka & Hudi', icon: '👕' },
+      { id: 'jackets', name: 'Kurtka & Ustki', icon: '🧥' },
+      { id: 'shoes', name: 'Oyoq kiyimlar', icon: '👞' },
+      { id: 'accessories', name: 'Aksessuarlar', icon: '🧢' },
+    ];
+
+    const products = [
+      { id: 1, category: 'suits', name: 'Savlat Royal Klassik Kostyum', price: 950000, oldPrice: 1150000, sizes: ['S', 'M', 'L', 'XL', 'XXL'], badge: 'HIT',
+        desc: 'Premium jun aralash matodan tikilgan, qomatga mukammal o‘tiruvchi zamonaviy slim-fit kostyum. To‘y, rasmiy uchrashuv va ish uchun ideal tanlov.',
+        img: 'https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=80' },
+      { id: 2, category: 'suits', name: 'Milano Slim Ko‘ylak (Oq)', price: 240000, sizes: ['S', 'M', 'L', 'XL', 'XXL'], badge: 'YANGI',
+        desc: '100% nafas oluvchi paxta mato, dazmollash oson va kundalik ofis uchun juda qulay.',
+        img: 'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=80' },
+      { id: 3, category: 'pants', name: 'Classic Chinos Shim (Qora)', price: 280000, sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        desc: 'Elastik va juda qulay chinos shim — klassik ham, casual uslubga ham mos keladi.',
+        img: 'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=800&q=80' },
+      { id: 4, category: 'pants', name: 'Urban Comfort Jinsi Shim', price: 320000, oldPrice: 380000, sizes: ['S', 'M', 'L', 'XL', 'XXL'], badge: '-15%',
+        desc: 'Qalin sifatli denim, rangini yo‘qotmaydi va uzoq yil xizmat qiladi.',
+        img: 'https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80' },
+      { id: 5, category: 'tops', name: 'Premium Oversize Hudi', price: 260000, sizes: ['S', 'M', 'L', 'XL', 'XXL'], badge: 'TREND',
+        desc: 'Ichki qismi yumshoq flis bilan qoplangan, salqin kunlar uchun issiq va zamonaviy hudi.',
+        img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80' },
+      { id: 6, category: 'tops', name: 'Kashmir Uslubidagi Sviter', price: 295000, sizes: ['M', 'L', 'XL', 'XXL'],
+        desc: 'Yengil, yumshoq va hashamatli ko‘rinishga ega zamonaviy erkaklar sviteri.',
+        img: 'https://images.unsplash.com/photo-1614975058789-41316d0e2e9c?auto=format&fit=crop&w=800&q=80' },
+      { id: 7, category: 'tops', name: 'Basic Heavyweight Futbolka', price: 145000, sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        desc: 'Zich paxta matodan tayyorlangan, shaklini yo‘qotmaydigan premium futbolka.',
+        img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80' },
+      { id: 8, category: 'jackets', name: 'Biker Charm Kurtka (Qora)', price: 780000, oldPrice: 920000, sizes: ['M', 'L', 'XL', 'XXL'], badge: 'PREMIUM',
+        desc: 'Suv o‘tkazmaydigan sifatli eko-charm va mustahkam metall zamoklar bilan jihozlangan.',
+        img: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80' },
+      { id: 9, category: 'jackets', name: 'Minimalist Qishki Palto', price: 890000, sizes: ['M', 'L', 'XL', 'XXL'], badge: 'YANGI',
+        desc: 'Kostyum ustidan kiyish uchun mukammal uzunlik va issiq astarli klassik palto.',
+        img: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=800&q=80' },
+      { id: 10, category: 'shoes', name: 'Oxford Charm Tufli', price: 540000, sizes: ['40', '41', '42', '43', '44'], badge: 'HIT',
+        desc: 'Tabiiy charmdan qo‘lda ishlangan klassik tufli, yumshoq ortopedik taglikka ega.',
+        img: 'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=80' },
+      { id: 11, category: 'shoes', name: 'Savlat Air Oq Krossovka', price: 420000, oldPrice: 490000, sizes: ['40', '41', '42', '43', '44'], badge: '-14%',
+        desc: 'Kundalik yurish uchun yengil, nafas oluvchi va zamonaviy sport krossovka.',
+        img: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80' },
+      { id: 12, category: 'accessories', name: 'Luxury Qora Charm Kamar', price: 160000, sizes: ['One Size'],
+        desc: 'Minimalist metall to‘qa va tabiiy charm — har qanday shim bilan mukammal uyg‘unlashadi.',
+        img: 'https://images.unsplash.com/photo-1624222247344-550fb60583dc?auto=format&fit=crop&w=800&q=80' },
+    ];
+
+    // Safe localStorage load
+    function loadJSON(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val ? JSON.parse(val) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    let activeCategory = 'all';
+    let selectedSizes = {};
+    let cart = loadJSON('savlat_cart', []);
+    let wishlist = loadJSON('savlat_wishlist', []);
+    let bonusBalance = Number(loadJSON('savlat_bonus', 25000)) || 0;
+    let modalProductId = null;
+    let modalSize = null;
+    let modalQty = 1;
+
+    function formatPrice(num) {
+      return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + " so'm";
+    }
+
+    function saveState() {
+      localStorage.setItem('savlat_cart', JSON.stringify(cart));
+      localStorage.setItem('savlat_wishlist', JSON.stringify(wishlist));
+      localStorage.setItem('savlat_bonus', JSON.stringify(bonusBalance));
+    }
+
+    function showToast(text, icon = '✅') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = text;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2500);
+    }
+
+    function popBadge(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('badge-pop');
+      void el.offsetWidth;
+      el.classList.add('badge-pop');
+    }
+
+    function updateBadges() {
+      const cartCount = cart.reduce((s, i) => s + i.qty, 0);
+      const wishCount = wishlist.length;
+      document.getElementById('cart-badge').textContent = cartCount;
+      document.getElementById('wishlist-badge').textContent = wishCount;
+      const mc = document.getElementById('mobile-cart-count');
+      const mw = document.getElementById('mobile-wishlist-count');
+      const mb = document.getElementById('mobile-bonus-balance');
+      if (mc) mc.textContent = cartCount;
+      if (mw) mw.textContent = wishCount;
+      if (mb) mb.textContent = formatPrice(bonusBalance);
+    }
+
+    // Categories
+    function renderCategories() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = categories.map(cat => {
+        const active = cat.id === activeCategory;
+        return `
+          <button type="button" onclick="setCategory('${cat.id}')" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition border ${
+            active
+              ? 'bg-gradient-to-r from-gold to-amberAccent text-obsidian border-gold font-bold shadow-lg shadow-gold/20'
+              : 'bg-slateCard text-slate-300 border-white/10 hover:border-gold/40 hover:text-white'
+          }">${cat.icon} ${cat.name}</button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(catId) {
+      activeCategory = catId;
+      renderCategories();
+      renderProducts();
+    }
+
+    function jumpToCategory(catId) {
+      setCategory(catId);
+      document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Products Grid
+    function renderProducts() {
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === 'all' || p.category === activeCategory;
+        const matchQuery = !query || p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      const grid = document.getElementById('products-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 text-center glass rounded-3xl">
+            <div class="text-4xl mb-3">🔍</div>
+            <div class="text-white font-semibold">Mahsulot topilmadi</div>
+            <div class="text-slate-400 text-sm mt-1">Boshqa so'z yoki kategoriya tanlab ko'ring.</div>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const currentSize = selectedSizes[p.id] || p.sizes[0];
+        const isFav = wishlist.includes(p.id);
+        return `
+          <article class="tilt-card group relative rounded-2xl sm:rounded-3xl bg-slateCard border border-white/10 hover:border-gold/50 overflow-hidden flex flex-col shadow-xl shadow-black/40">
+            <div class="tilt-glare"></div>
+
+            <!-- Clickable Image -> Product Detail Modal -->
+            <div onclick="openProductModal(${p.id})" class="relative overflow-hidden h-48 sm:h-64 bg-obsidian cursor-pointer">
+              <img
+                src="${p.img}"
+                onerror="this.src='https://placehold.co/600x700/12151A/D4AF37?text=Savlat+brand'"
+                alt="${p.name}"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slateCard/90 via-transparent to-transparent"></div>
+              ${p.badge ? `<span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-gradient-to-r from-gold to-amberAccent text-obsidian text-[10px] font-extrabold tracking-wider">${p.badge}</span>` : ''}
+              <button type="button" onclick="event.stopPropagation(); toggleWishlist(${p.id})" aria-label="Sevimlilar" class="absolute top-2.5 right-2.5 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-obsidian/75 backdrop-blur border border-white/15 flex items-center justify-center hover:scale-110 transition z-10">
+                <span class="text-sm sm:text-base">${isFav ? '❤️' : '🤍'}</span>
+              </button>
+              <div class="absolute bottom-2.5 left-2.5 opacity-0 group-hover:opacity-100 transition px-2.5 py-1 rounded-lg bg-obsidian/80 border border-gold/30 text-[10px] font-semibold text-goldLight">
+                👁 Ko'rish
+              </div>
+            </div>
+
+            <div class="p-3.5 sm:p-5 flex-1 flex flex-col relative z-10">
+              <h3 onclick="openProductModal(${p.id})" class="font-semibold text-white text-sm sm:text-base leading-snug hover:text-goldLight transition cursor-pointer line-clamp-2">${p.name}</h3>
+              <p class="hidden sm:block text-xs text-slate-400 mt-1.5 line-clamp-2 flex-1">${p.desc}</p>
+
+              <div class="flex flex-wrap items-baseline gap-1.5 sm:gap-2 mt-2.5 sm:mt-3">
+                <span class="text-sm sm:text-lg font-bold text-goldLight">${formatPrice(p.price)}</span>
+                ${p.oldPrice ? `<span class="text-[11px] text-slate-500 line-through">${formatPrice(p.oldPrice)}</span>` : ''}
+              </div>
+
+              <!-- Size Selector -->
+              <div class="mt-2.5">
+                <div class="flex flex-wrap gap-1">
+                  ${p.sizes.map(s => `
+                    <button type="button" onclick="selectSize(${p.id}, '${s}')" class="px-2 py-1 rounded-lg text-[10px] sm:text-xs font-semibold border transition ${
+                      currentSize === s
+                        ? 'bg-gold text-obsidian border-gold'
+                        : 'bg-obsidian text-slate-300 border-white/10 hover:border-gold/50'
+                    }">${s}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-5 gap-1.5 mt-3.5">
+                <button type="button" onclick="openProductModal(${p.id})" class="col-span-1 py-2.5 rounded-xl bg-obsidian border border-white/10 hover:border-gold/50 text-goldLight text-xs font-bold transition" title="Batafsil ko'rish">
+                  👁
+                </button>
+                <button type="button" onclick="addToCart(${p.id}, null, 1, event)" class="col-span-4 py-2.5 rounded-xl bg-gradient-to-r from-gold to-amberAccent text-obsidian font-bold text-xs sm:text-sm hover:brightness-110 transition active:scale-95">
+                  🛒 Savatchaga
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+      initTiltCards();
+    }
+
+    function selectSize(productId, size) {
+      selectedSizes[productId] = size;
+      renderProducts();
+    }
+
+    // Product Detail Modal
+    function openProductModal(productId) {
+      const p = products.find(x => x.id === productId);
+      if (!p) return;
+      modalProductId = p.id;
+      modalSize = selectedSizes[p.id] || p.sizes[0];
+      modalQty = 1;
+
+      const catObj = categories.find(c => c.id === p.category);
+      document.getElementById('modal-img').src = p.img;
+      document.getElementById('modal-img').alt = p.name;
+      document.getElementById('modal-category').textContent = catObj ? `${catObj.icon} ${catObj.name}` : '';
+      document.getElementById('modal-title').textContent = p.name;
+      document.getElementById('modal-price').textContent = formatPrice(p.price);
+
+      const oldPriceEl = document.getElementById('modal-old-price');
+      if (p.oldPrice) {
+        oldPriceEl.textContent = formatPrice(p.oldPrice);
+        oldPriceEl.classList.remove('hidden');
+      } else {
+        oldPriceEl.classList.add('hidden');
+      }
+
+      const badgeEl = document.getElementById('modal-badge');
+      if (p.badge) {
+        badgeEl.textContent = p.badge;
+        badgeEl.classList.remove('hidden');
+      } else {
+        badgeEl.classList.add('hidden');
+      }
+
+      document.getElementById('modal-desc').textContent = p.desc;
+      document.getElementById('modal-qty').textContent = modalQty;
+      renderModalSizes(p);
+      updateModalWishlistUI();
+
+      const modal = document.getElementById('product-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('product-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function renderModalSizes(p) {
+      document.getElementById('modal-sizes').innerHTML = p.sizes.map(s => `
+        <button type="button" onclick="selectModalSize('${s}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition ${
+          modalSize === s
+            ? 'bg-gold text-obsidian border-gold shadow-md shadow-gold/20'
+            : 'bg-obsidian text-slate-200 border-white/15 hover:border-gold/50'
+        }">${s}</button>
+      `).join('');
+    }
+
+    function selectModalSize(size) {
+      modalSize = size;
+      const p = products.find(x => x.id === modalProductId);
+      if (p) renderModalSizes(p);
+    }
+
+    function changeModalQty(delta) {
+      modalQty = Math.max(1, modalQty + delta);
+      document.getElementById('modal-qty').textContent = modalQty;
+    }
+
+    function addModalProductToCart(evt) {
+      if (!modalProductId) return;
+      addToCart(modalProductId, modalSize, modalQty, evt);
+      closeProductModal();
+    }
+
+    function updateModalWishlistUI() {
+      const isFav = wishlist.includes(modalProductId);
+      document.getElementById('modal-wishlist-icon').textContent = isFav ? '❤️' : '🤍';
+      document.getElementById('modal-wishlist-text').textContent = isFav ? 'Saqlangan' : 'Sevimli';
+    }
+
+    function toggleModalWishlist() {
+      if (!modalProductId) return;
+      toggleWishlist(modalProductId);
+      updateModalWishlistUI();
+    }
+
+    // Cart Functions
+    function addToCart(productId, forcedSize = null, qty = 1, evt = null) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      const size = forcedSize || selectedSizes[productId] || product.sizes[0];
+      const existing = cart.find(item => item.id === productId && item.size === size);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        cart.push({ id: product.id, name: product.name, price: product.price, img: product.img, size, qty });
+      }
+      saveState();
+      updateBadges();
+      popBadge('cart-badge');
+      showToast(`${product.name} (${size}) savatchaga qo'shildi!`);
+      if (evt && evt.currentTarget) launchFlyToCart(evt.currentTarget);
+    }
+
+    function changeCartQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      saveState();
+      updateBadges();
+      renderCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      saveState();
+      updateBadges();
+      renderCart();
+    }
+
+    function clearCart() {
+      if (cart.length === 0) return;
+      cart = [];
+      saveState();
+      updateBadges();
+      renderCart();
+      showToast("Savatcha tozalandi", "🗑");
+    }
+
+    function getCartTotals() {
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const delivery = subtotal === 0 || subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE;
+      const useBonus = document.getElementById('use-bonus-checkbox').checked && subtotal > 0 && bonusBalance > 0;
+      const bonusDiscount = useBonus ? Math.min(bonusBalance, subtotal) : 0;
+      const total = Math.max(0, subtotal + delivery - bonusDiscount);
+      const cashbackEarned = Math.round(subtotal * 0.05);
+      return { subtotal, delivery, bonusDiscount, total, cashbackEarned };
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items');
+      const { subtotal, delivery, bonusDiscount, total, cashbackEarned } = getCartTotals();
+
+      // Update bonus labels
+      document.getElementById('bonus-available-label').textContent = `Mavjud: ${formatPrice(bonusBalance)}`;
+      document.getElementById('bonus-discount-badge').textContent = bonusBalance > 0 ? `-${formatPrice(Math.min(bonusBalance, subtotal || bonusBalance))}` : "0 so'm";
+
+      // Free delivery progress bar
+      const bar = document.getElementById('delivery-bar');
+      const text = document.getElementById('delivery-text');
+      const progress = Math.min(100, (subtotal / FREE_DELIVERY_THRESHOLD) * 100);
+      bar.style.width = `${progress}%`;
+      if (subtotal >= FREE_DELIVERY_THRESHOLD) {
+        text.innerHTML = '🎉 Tabriklaymiz! Siz uchun yetkazib berish <b class="text-emerald-400">BEPUL!</b>';
+      } else {
+        const rem = FREE_DELIVERY_THRESHOLD - subtotal;
+        text.innerHTML = `🚚 Bepul yetkazib berishgacha yana <b class="text-white">${formatPrice(rem)}</b> qoldi!`;
+      }
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full min-h-[260px] flex flex-col items-center justify-center text-center py-10">
+            <div class="text-5xl mb-3">🛍</div>
+            <div class="text-white font-semibold">Savatchangiz bo'sh</div>
+            <div class="text-xs text-slate-400 mt-1 mb-5">Katalogdan yoqqan mahsulotlaringizni qo'shing.</div>
+            <button type="button" onclick="closeCart()" class="px-5 py-2.5 rounded-xl bg-gold/15 border border-gold/40 text-goldLight text-sm font-semibold hover:bg-gold/25 transition">
+              Katalogga qaytish
+            </button>
+          </div>`;
+      } else {
+        container.innerHTML = cart.map((item, idx) => `
+          <div class="flex gap-3 p-3 rounded-2xl bg-slateCard border border-white/10">
+            <img src="${item.img}" onerror="this.src='https://placehold.co/100x120/12151A/D4AF37?text=SB'" class="w-16 h-20 rounded-xl object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="flex justify-between items-start gap-2">
+                <h4 class="text-xs sm:text-sm font-semibold text-white truncate">${item.name}</h4>
+                <button type="button" onclick="removeFromCart(${idx})" class="text-slate-500 hover:text-rose-400 text-xs px-1">✕</button>
+              </div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Razmer: <b class="text-goldLight">${item.size}</b></div>
+              <div class="flex items-center justify-between mt-2.5">
+                <div class="flex items-center gap-1.5 bg-obsidian rounded-lg p-0.5 border border-white/10">
+                  <button type="button" onclick="changeCartQty(${idx}, -1)" class="w-7 h-7 rounded-md hover:bg-white/10 text-white font-bold">−</button>
+                  <span class="w-5 text-center text-xs font-bold text-white">${item.qty}</span>
+                  <button type="button" onclick="changeCartQty(${idx}, 1)" class="w-7 h-7 rounded-md hover:bg-white/10 text-white font-bold">+</button>
+                </div>
+                <span class="text-xs sm:text-sm font-bold text-goldLight">${formatPrice(item.price * item.qty)}</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('cart-subtotal').textContent = formatPrice(subtotal);
+      document.getElementById('cart-delivery').textContent = delivery === 0 ? 'BEPUL 🎉' : formatPrice(delivery);
+      document.getElementById('cart-bonus-row').classList.toggle('hidden', bonusDiscount === 0);
+      document.getElementById('cart-bonus-row').classList.toggle('flex', bonusDiscount > 0);
+      document.getElementById('cart-bonus-value').textContent = `-${formatPrice(bonusDiscount)}`;
+      document.getElementById('cart-total').textContent = formatPrice(total);
+      document.getElementById('cart-cashback-preview').textContent = formatPrice(cashbackEarned);
+    }
+
+    function openCart() {
+      renderCart();
+      const overlay = document.getElementById('cart-overlay');
+      const drawer = document.getElementById('cart-drawer');
+      overlay.classList.remove('hidden');
+      setTimeout(() => {
+        overlay.classList.remove('opacity-0');
+        drawer.classList.remove('translate-x-full');
+      }, 15);
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+      const overlay = document.getElementById('cart-overlay');
+      const drawer = document.getElementById('cart-drawer');
+      overlay.classList.add('opacity-0');
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => { overlay.classList.add('hidden'); }, 300);
+      document.body.style.overflow = '';
+    }
+
+    // Wishlist Functions
+    function toggleWishlist(productId) {
+      const idx = wishlist.indexOf(productId);
+      if (idx > -1) {
+        wishlist.splice(idx, 1);
+        showToast("Sevimlilardan olib tashlandi", "💔");
+      } else {
+        wishlist.push(productId);
+        showToast("Sevimlilarga qo'shildi!", "❤️");
+      }
+      saveState();
+      updateBadges();
+      popBadge('wishlist-badge');
+      renderProducts();
+      renderWishlist();
+    }
+
+    function renderWishlist() {
+      const container = document.getElementById('wishlist-items');
+      if (wishlist.length === 0) {
+        container.innerHTML = `
+          <div class="h-full min-h-[260px] flex flex-col items-center justify-center text-center py-10">
+            <div class="text-5xl mb-3">🤍</div>
+            <div class="text-white font-semibold">Sevimlilar ro'yxati bo'sh</div>
+            <div class="text-xs text-slate-400 mt-1">Yoqqan mahsulotlaringizdagi yurakcha belgisini bosing.</div>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = wishlist.map(id => {
+        const p = products.find(x => x.id === id);
+        if (!p) return '';
+        const chosenSize = selectedSizes[p.id] || p.sizes[0];
+        return `
+          <div class="flex gap-3 p-3 rounded-2xl bg-slateCard border border-white/10">
+            <img onclick="closeWishlist(); openProductModal(${p.id});" src="${p.img}" onerror="this.src='https://placehold.co/100x120/12151A/D4AF37?text=SB'" class="w-16 h-20 rounded-xl object-cover shrink-0 cursor-pointer" />
+            <div class="flex-1 min-w-0">
+              <div class="flex justify-between items-start gap-2">
+                <h4 onclick="closeWishlist(); openProductModal(${p.id});" class="text-xs sm:text-sm font-semibold text-white truncate cursor-pointer hover:text-goldLight">${p.name}</h4>
+                <button type="button" onclick="toggleWishlist(${p.id})" class="text-slate-400 hover:text-rose-400 text-xs px-1" title="O'chirish">✕</button>
+              </div>
+              <div class="text-xs sm:text-sm font-bold text-goldLight mt-1">${formatPrice(p.price)}</div>
+              <div class="flex flex-wrap gap-1 mt-2">
+                ${p.sizes.slice(0, 5).map(s => `
+                  <button type="button" onclick="selectedSizes[${p.id}]='${s}'; renderWishlist();" class="px-1.5 py-0.5 rounded text-[10px] font-semibold border ${
+                    chosenSize === s ? 'bg-gold text-obsidian border-gold' : 'bg-obsidian text-slate-300 border-white/10'
+                  }">${s}</button>
+                `).join('')}
+              </div>
+              <button type="button" onclick="addToCart(${p.id}, '${chosenSize}', 1, event)" class="mt-2.5 w-full py-1.5 rounded-lg bg-gradient-to-r from-gold to-amberAccent text-obsidian font-bold text-xs hover:brightness-110 transition">
+                🛒 Savatchaga (${chosenSize})
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openWishlist() {
+      renderWishlist();
+      const overlay = document.getElementById('wishlist-overlay');
+      const drawer = document.getElementById('wishlist-drawer');
+      overlay.classList.remove('hidden');
+      setTimeout(() => {
+        overlay.classList.remove('opacity-0');
+        drawer.classList.remove('translate-x-full');
+      }, 15);
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeWishlist() {
+      const overlay = document.getElementById('wishlist-overlay');
+      const drawer = document.getElementById('wishlist-drawer');
+      overlay.classList.add('opacity-0');
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => { overlay.classList.add('hidden'); }, 300);
+      document.body.style.overflow = '';
+    }
+
+    // Mobile Navigation Drawer
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-drawer');
+      const isOpen = !drawer.classList.contains('translate-x-full');
+      if (isOpen) closeMobileMenu();
+      else openMobileMenu();
+    }
+
+    function openMobileMenu() {
+      updateBadges();
+      const overlay = document.getElementById('mobile-overlay');
+      const drawer = document.getElementById('mobile-drawer');
+      document.getElementById('burger-btn').classList.add('open');
+      overlay.classList.remove('hidden');
+      setTimeout(() => {
+        overlay.classList.remove('opacity-0');
+        drawer.classList.remove('translate-x-full');
+      }, 15);
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileMenu() {
+      const overlay = document.getElementById('mobile-overlay');
+      const drawer = document.getElementById('mobile-drawer');
+      document.getElementById('burger-btn').classList.remove('open');
+      overlay.classList.add('opacity-0');
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => { overlay.classList.add('hidden'); }, 300);
+      document.body.style.overflow = '';
+    }
+
+    // Smart Size Calculator
+    function switchSizeTab(tab) {
+      const isClothes = tab === 'clothes';
+      document.getElementById('calc-clothes').classList.toggle('hidden', !isClothes);
+      document.getElementById('calc-shoes').classList.toggle('hidden', isClothes);
+      document.getElementById('tab-clothes').className = isClothes
+        ? 'py-2.5 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm transition bg-gradient-to-r from-gold to-amberAccent text-obsidian shadow'
+        : 'py-2.5 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm transition text-slate-300 hover:text-white';
+      document.getElementById('tab-shoes').className = !isClothes
+        ? 'py-2.5 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm transition bg-gradient-to-r from-gold to-amberAccent text-obsidian shadow'
+        : 'py-2.5 sm:py-3 rounded-xl font-semibold text-xs sm:text-sm transition text-slate-300 hover:text-white';
+    }
+
+    function calculateClothesSize() {
+      const h = parseInt(document.getElementById('height-input').value, 10);
+      const w = parseInt(document.getElementById('weight-input').value, 10);
+      document.getElementById('height-val').textContent = `${h} sm`;
+      document.getElementById('weight-val').textContent = `${w} kg`;
+      const score = w + (h - 170) * 0.45;
+      let size = 'M', note = 'Eng ommabop klassik o‘lcham';
+      if (score < 64) { size = 'S'; note = 'Ixcham va qomatga yopishib turuvchi bichim'; }
+      else if (score < 74) { size = 'M'; note = 'Eng ommabop klassik o‘lcham'; }
+      else if (score < 86) { size = 'L'; note = 'Ideal qulay bichim (Regular Fit)'; }
+      else if (score < 98) { size = 'XL'; note = 'Erkin va kengroq qulaylik'; }
+      else { size = 'XXL'; note = 'Katta o‘lchamli erkin bichim'; }
+      document.getElementById('clothes-result').textContent = size;
+      document.getElementById('clothes-note').textContent = note;
+    }
+
+    function calculateShoeSize() {
+      const f = parseFloat(document.getElementById('foot-input').value);
+      document.getElementById('foot-val').textContent = `${f.toFixed(1)} sm`;
+      let size = 42;
+      if (f <= 25.0) size = 40;
+      else if (f <= 26.0) size = 41;
+      else if (f <= 27.0) size = 42;
+      else if (f <= 28.0) size = 43;
+      else size = 44;
+      document.getElementById('shoe-result').textContent = size;
+    }
+
+    // Checkout
+    function openCheckout() {
+      if (cart.length === 0) {
+        showToast("Avval savatchaga mahsulot qo'shing!", "⚠️");
+        return;
+      }
+      closeCart();
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCheckout() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function toggleCardInfo() {
+      const val = document.querySelector('input[name="payment"]:checked').value;
+      document.getElementById('card-info-box').classList.toggle('hidden', val !== 'card');
+    }
+
+    function copyCardNumber() {
+      const text = document.getElementById('store-card-number').textContent.replace(/\s+/g, '');
+      const el = document.createElement('textarea');
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+      showToast("Karta raqami nusxalandi!", "📋");
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const totals = getCartTotals();
+      bonusBalance = Math.max(0, bonusBalance - totals.bonusDiscount) + totals.cashbackEarned;
+      document.getElementById('receipt-id').textContent = '#SB-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('receipt-total').textContent = formatPrice(totals.total);
+      document.getElementById('receipt-cashback').textContent = '+' + formatPrice(totals.cashbackEarned);
+
+      closeCheckout();
+      const success = document.getElementById('success-modal');
+      success.classList.remove('hidden');
+      success.classList.add('flex');
+
+      cart = [];
+      saveState();
+      updateBadges();
+      document.getElementById('use-bonus-checkbox').checked = false;
+      renderCart();
+      document.getElementById('checkout-form').reset();
+      toggleCardInfo();
+    }
+
+    function closeSuccessModal() {
+      const success = document.getElementById('success-modal');
+      success.classList.add('hidden');
+      success.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Animations
+    function initPreloader() {
+      const fill = document.getElementById('preloader-fill');
+      const loader = document.getElementById('preloader');
+      let p = 0;
+      const t = setInterval(() => {
+        p += 18;
+        if (p >= 100) {
+          fill.style.width = '100%';
+          clearInterval(t);
+          setTimeout(() => loader.classList.add('hidden-loader'), 220);
+        } else {
+          fill.style.width = p + '%';
+        }
+      }, 50);
+    }
+
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    function initGoldDustCanvas() {
+      const canvas = document.getElementById('gold-dust-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+      const particles = Array.from({ length: 32 }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        r: Math.random() * 1.9 + 0.5,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: -Math.random() * 0.38 - 0.12,
+        a: Math.random() * 0.5 + 0.18
+      }));
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of particles) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(212, 175, 55, ${p.a})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    function initTiltCards() {
+      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left, y = e.clientY - rect.top;
+          card.style.setProperty('--mx', (x / rect.width) * 100 + '%');
+          card.style.setProperty('--my', (y / rect.height) * 100 + '%');
+          const rotY = ((x / rect.width) - 0.5) * 9;
+          const rotX = -((y / rect.height) - 0.5) * 9;
+          card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-4px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)';
+        });
+      });
+    }
+
+    function launchFlyToCart(sourceEl) {
+      const targetEl = document.getElementById('header-cart-btn');
+      if (!sourceEl || !targetEl) return;
+      const start = sourceEl.getBoundingClientRect();
+      const end = targetEl.getBoundingClientRect();
+      const sx = start.left + start.width / 2, sy = start.top + start.height / 2;
+      const ex = end.left + end.width / 2, ey = end.top + end.height / 2;
+      const cx = (sx + ex) / 2, cy = Math.min(sy, ey) - 100;
+      const orb = document.createElement('div');
+      orb.className = 'fly-orb';
+      document.body.appendChild(orb);
+      const t0 = performance.now();
+      function step(now) {
+        const t = Math.min(1, (now - t0) / 600);
+        const inv = 1 - t;
+        orb.style.left = (inv * inv * sx + 2 * inv * t * cx + t * t * ex) + 'px';
+        orb.style.top = (inv * inv * sy + 2 * inv * t * cy + t * t * ey) + 'px';
+        if (t < 1) requestAnimationFrame(step);
+        else orb.remove();
+      }
+      requestAnimationFrame(step);
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      initPreloader();
+      initGoldDustCanvas();
+      renderCategories();
+      renderProducts();
+      updateBadges();
+      calculateClothesSize();
+      calculateShoeSize();
+      initScrollReveal();
+    });
+  </script>
+</body>
+</html>
